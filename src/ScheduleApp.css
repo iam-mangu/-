@@ -1,0 +1,41 @@
+.app { padding: 20px; font-family: sans-serif; background-color: #f5f5f5; min-height: 100vh; }
+.title { text-align: center; color: #333; margin-bottom: 30px; }
+
+.layout { display: flex; gap: 30px; max-width: 1000px; margin: 0 auto; align-items: flex-start; }
+.left-panel, .right-panel { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+.left-panel { flex: 1.2; }
+.right-panel { flex: 0.8; min-height: 400px; }
+
+/* 달력 헤더 및 테이블 */
+.calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.calendar-table { width: 100%; border-collapse: collapse; text-align: center; }
+.calendar-table th { padding: 10px; color: #777; }
+.calendar-table td { padding: 15px 0; cursor: pointer; position: relative; border-radius: 8px; transition: 0.2s; }
+.calendar-table td.clickable:hover { background: #f0f0f0; }
+.calendar-table td.today { color: #007bff; font-weight: bold; text-decoration: underline; }
+.calendar-table td.selected { background: #007bff !important; color: white; }
+
+/* 일정 표시 점 */
+.event-dot { position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; background: #ff4d4d; border-radius: 50%; }
+
+/* 입력창 */
+.input-box { margin-top: 20px; border-top: 1px solid #eee; pt: 10px; }
+.input-row { display: flex; gap: 8px; margin-top: 10px; }
+.input-row input { flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+.input-row button { padding: 8px 15px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+
+/* 오른쪽 리스트 스타일 */
+.date-group { margin-bottom: 20px; }
+.date-title { font-size: 14px; color: #666; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+.event-list { list-style: none; padding: 0; }
+.event-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
+.done-text { text-decoration: line-through; color: #aaa; flex: 1; }
+.check-btn { width: 20px; height: 20px; border: 1px solid #ddd; background: white; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.check-btn.checked { background: #28a745; border-color: #28a745; color: white; }
+.delete-btn { font-size: 12px; color: #ff4d4d; border: none; background: none; cursor: pointer; }
+
+/* 반응형 모바일 */
+@media (max-width: 800px) {
+  .layout { flex-direction: column; }
+  .left-panel, .right-panel { width: 100%; }
+}
